@@ -99,7 +99,7 @@ function bindAgreement() {
   var ids = ["subscribe-monthly", "request-invoice"];
   var version = (typeof AGREEMENT_VERSION === "string" && AGREEMENT_VERSION.trim())
     ? AGREEMENT_VERSION.trim()
-    : "Version 0.1 draft, Nov 13, 2026";
+    : "Version 1.0, effective December 7, 2026";
 
   function fieldValue(id) {
     var el = document.getElementById(id);
