@@ -36,8 +36,8 @@ There is no build step. The mailing address is the one `BUSINESS_ADDRESS` line i
 - `security.html` — one-page sheet for IT
 - `contact.html` — email, no form
 - `attendance-sheet.html` — printable toolbox-talk attendance sheet
-- `terms.html` — draft terms
-- `privacy.html` — draft privacy policy
+- `terms.html` — terms
+- `privacy.html` — privacy policy
 - `404.html` — missing page
 
 The sample brief on `how-it-works.html` is the approved conveyor-roller briefing. The PDF is `assets/sample/sample-briefing-conveyor.pdf`.
