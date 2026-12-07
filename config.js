@@ -7,7 +7,7 @@ var STRIPE_MONTHLY_URL = "https://buy.stripe.com/eVq8wIfbBaaVaqGclF9fW00";
 // Card checkout is open. Invoices are net-30, paid by bank transfer (ACH).
 // The mailing address and Cullman County venue are set. The house number
 // lives only on the next line.
-var BUSINESS_ADDRESS = "4166 County Road 1564, Baileyton, Alabama 35019";
+var BUSINESS_ADDRESS = "4168 County Road 1564, Baileyton, Alabama 35019";
 
 function fillBusinessAddress() {
   if (typeof document === "undefined") return;
