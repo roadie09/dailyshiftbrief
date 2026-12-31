@@ -4,7 +4,7 @@
 // pricing.js treats empty and placeholder values as not ready.
 var STRIPE_MONTHLY_URL = "https://buy.stripe.com/00w8wIe7x82N42i85p9fW01";
 
-// Card checkout is open. Invoices are net-30, paid by bank transfer (ACH).
+// Card checkout is open.
 // The mailing address and Cullman County venue are set. The house number
 // lives only on the next line.
 var BUSINESS_ADDRESS = "4168 County Road 1564, Baileyton, Alabama 35019";
@@ -29,6 +29,6 @@ if (typeof document !== "undefined") {
 // This static site cannot record that Stripe consent.
 var CHECKOUT_OPEN = true;
 
-// Shown on the customer agreement and sent with an invoice request or card checkout.
+// Shown on the customer agreement and sent with card checkout.
 // The agreement page also has this text in the HTML so it shows with JavaScript off.
 var AGREEMENT_VERSION = "Version 1.0, effective December 7, 2026";

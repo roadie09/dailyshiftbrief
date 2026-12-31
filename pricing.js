@@ -67,26 +67,6 @@ function withClientReference(url, ref, email) {
   return parsed.toString();
 }
 
-function invoiceMailto(version, when, name, company, title, workEmail, secondEmail) {
-  var subject = "Daily Shift Brief invoice request " + version;
-  var body = [
-    "Agreement version: " + version,
-    "User name: " + (name || ""),
-    "Company: " + (company || ""),
-    "Title: " + (title || ""),
-    "Work email: " + (workEmail || ""),
-    "Second company contact email: " + (secondEmail || ""),
-    "Accepted Customer Agreement and Terms: yes",
-    "Accepted Release, Waiver and Indemnity: yes",
-    "Accepted at: " + when,
-    "",
-    "A signed order form will follow. Please send the agreement PDF to both email addresses by hand.",
-    "Number of supervisors:",
-    ""
-  ].join("\n");
-  return "mailto:hello@dailyshiftbrief.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-}
-
 var monthlyUrl = typeof STRIPE_MONTHLY_URL === "string" ? STRIPE_MONTHLY_URL : "";
 var checkoutOpen = typeof CHECKOUT_OPEN === "boolean" ? CHECKOUT_OPEN : false;
 
@@ -99,7 +79,7 @@ function bindAgreement() {
   var termsBox = document.getElementById("agree-terms");
   var releaseBox = document.getElementById("agree-release");
   if (!termsBox || !releaseBox) return;
-  var ids = ["subscribe-monthly", "request-invoice"];
+  var ids = ["subscribe-monthly"];
   var version = (typeof AGREEMENT_VERSION === "string" && AGREEMENT_VERSION.trim())
     ? AGREEMENT_VERSION.trim()
     : "Version 1.0, effective December 7, 2026";
@@ -132,7 +112,7 @@ function bindAgreement() {
       if (!el.getAttribute("data-real-href")) {
         el.setAttribute("data-real-href", el.getAttribute("href") || "contact.html");
       }
-      var hold = on || (id === "request-invoice" && !checkoutOpen);
+      var hold = on;
       if (hold) {
         el.classList.add("btn-locked");
         el.setAttribute("aria-disabled", "true");
@@ -143,9 +123,6 @@ function bindAgreement() {
         el.removeAttribute("aria-disabled");
         el.removeAttribute("tabindex");
         el.setAttribute("href", el.getAttribute("data-real-href"));
-        if (id === "request-invoice" && checkoutOpen) {
-          el.textContent = "Request an invoice";
-        }
       }
     });
   }
@@ -158,13 +135,6 @@ function bindAgreement() {
   function refresh() {
     var ready = fieldsReady();
     lock(!ready);
-    var invoice = document.getElementById("request-invoice");
-    if (invoice && !checkoutOpen) {
-      invoice.classList.add("btn-locked");
-      invoice.setAttribute("aria-disabled", "true");
-      invoice.setAttribute("tabindex", "-1");
-      invoice.setAttribute("href", "#");
-    }
     var companyLabel = document.getElementById("release-company-label");
     if (companyLabel) {
       var company = fieldValue("accept-company");
@@ -179,23 +149,6 @@ function bindAgreement() {
     var input = document.getElementById(id);
     if (input) input.addEventListener("input", refresh);
   });
-
-  var invoice = document.getElementById("request-invoice");
-  if (invoice) {
-    invoice.addEventListener("click", function (event) {
-      if (invoice.classList.contains("btn-locked")) {
-        event.preventDefault();
-        return;
-      }
-      if (!checkoutOpen) {
-        event.preventDefault();
-        return;
-      }
-      event.preventDefault();
-      var who = acceptor();
-      window.location.href = invoiceMailto(version, timestampWithOffset(new Date()), who.name, who.company, who.title, who.workEmail, who.secondEmail);
-    });
-  }
 
   ["subscribe-monthly"].forEach(function (id) {
     var link = document.getElementById(id);
