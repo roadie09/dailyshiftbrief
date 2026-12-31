@@ -58,9 +58,12 @@ function clientReference(version, date, name, company, title, workEmail, secondE
   return out.slice(0, 200);
 }
 
-function withClientReference(url, ref) {
+function withClientReference(url, ref, email) {
   var parsed = new URL(url);
   parsed.searchParams.set("client_reference_id", ref);
+  // Stripe fills in the email on the payment page, so a checkout that is left
+  // unpaid still shows who started it.
+  if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) parsed.searchParams.set("prefilled_email", email);
   return parsed.toString();
 }
 
@@ -88,7 +91,7 @@ var monthlyUrl = typeof STRIPE_MONTHLY_URL === "string" ? STRIPE_MONTHLY_URL : "
 var checkoutOpen = typeof CHECKOUT_OPEN === "boolean" ? CHECKOUT_OPEN : false;
 
 if (checkoutOpen) {
-  wireStripeButton("subscribe-monthly", monthlyUrl, "Subscribe - $90/month");
+  wireStripeButton("subscribe-monthly", monthlyUrl, "Subscribe - $90/month per computer");
 }
 
 function bindAgreement() {
@@ -206,7 +209,7 @@ function bindAgreement() {
       if (!base || !isLiveStripeUrl(base)) return;
       event.preventDefault();
       var who = acceptor();
-      window.location.href = withClientReference(base, clientReference(version, new Date(), who.name, who.company, who.title, who.workEmail, who.secondEmail));
+      window.location.href = withClientReference(base, clientReference(version, new Date(), who.name, who.company, who.title, who.workEmail, who.secondEmail), who.workEmail);
     });
   });
 }
