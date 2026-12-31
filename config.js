@@ -2,7 +2,7 @@
 // Set each value to a full https://buy.stripe.com/... URL when the account exists.
 // Leave the empty string, or any placeholder, until then.
 // pricing.js treats empty and placeholder values as not ready.
-var STRIPE_MONTHLY_URL = "https://buy.stripe.com/eVq8wIfbBaaVaqGclF9fW00";
+var STRIPE_MONTHLY_URL = "https://buy.stripe.com/00w8wIe7x82N42i85p9fW01";
 
 // Card checkout is open. Invoices are net-30, paid by bank transfer (ACH).
 // The mailing address and Cullman County venue are set. The house number

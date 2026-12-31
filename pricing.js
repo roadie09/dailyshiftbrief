@@ -81,7 +81,7 @@ function invoiceMailto(version, when, name, company, title, workEmail, secondEma
     "Accepted at: " + when,
     "",
     "A signed order form will follow. Please send the agreement PDF to both email addresses by hand.",
-    "Number of computers:",
+    "Number of supervisors:",
     ""
   ].join("\n");
   return "mailto:hello@dailyshiftbrief.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -91,7 +91,7 @@ var monthlyUrl = typeof STRIPE_MONTHLY_URL === "string" ? STRIPE_MONTHLY_URL : "
 var checkoutOpen = typeof CHECKOUT_OPEN === "boolean" ? CHECKOUT_OPEN : false;
 
 if (checkoutOpen) {
-  wireStripeButton("subscribe-monthly", monthlyUrl, "Subscribe - $90/month per computer");
+  wireStripeButton("subscribe-monthly", monthlyUrl, "Subscribe - $90/week per supervisor");
 }
 
 function bindAgreement() {
