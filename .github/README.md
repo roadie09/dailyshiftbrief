@@ -20,9 +20,9 @@ GitHub Pages: publish the repository root. The `CNAME` file is `dailyshiftbrief.
 
 ## Card checkout
 
-Card checkout is open at $90/week per supervisor. There is no annual plan. The live Stripe Payment Link is `STRIPE_MONTHLY_URL` in `config.js`. Plants that go through accounts payable can request a net-30 invoice, paid by bank transfer (ACH).
+Card checkout is open at $90/week per supervisor. There is no annual plan. The live Stripe Payment Link is `STRIPE_MONTHLY_URL` in `config.js`. Payment is card only through Stripe, at $90/week per supervisor.
 
-`pricing.js` rewrites the subscribe button when `STRIPE_MONTHLY_URL` is a live `https://buy.stripe.com/...` link and `CHECKOUT_OPEN` is true. With JavaScript off, the pricing page still shows the same weekly Stripe link and a net-30 invoice mailto. The subscription amount is written in one block in `pricing.html`, marked `PRICE-BLOCK`.
+`pricing.js` rewrites the subscribe button when `STRIPE_MONTHLY_URL` is a live `https://buy.stripe.com/...` link and `CHECKOUT_OPEN` is true. With JavaScript off, the pricing page still shows the same weekly Stripe link. Payment is card only through Stripe, at $90/week per supervisor. The subscription amount is written in one block in `pricing.html`, marked `PRICE-BLOCK`.
 
 ## Business mailing address
 
@@ -32,7 +32,7 @@ There is no build step. The mailing address is the one `BUSINESS_ADDRESS` line i
 
 - `index.html` — home
 - `how-it-works.html` — morning flow and the sample brief slot
-- `pricing.html` — price, card, invoice
+- `pricing.html` — price; payment is card only through Stripe, at $90/week per supervisor
 - `security.html` — one-page sheet for IT
 - `contact.html` — email, no form
 - `attendance-sheet.html` — printable toolbox-talk attendance sheet
